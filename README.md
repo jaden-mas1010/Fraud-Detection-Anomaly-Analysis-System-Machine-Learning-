@@ -81,39 +81,57 @@ Strong accuracy and precision
 Needed tuning to improve recall
 
 4. Hyperparameter Tuning| Parameter | Best Value |
-| --- | --- |
-| n_estimators | 100 |
-| max_depth | 10 |
-| min_samples_split | 5 |
-| min_samples_leaf | 1 |
+
+| Parameter          | Best Value |
+|-------------------|------------|
+| n_estimators       | 100        |
+| max_depth          | 10         |
+| min_samples_split  | 5          |
+| min_samples_leaf   | 1          |
+
+
 Used RandomizedSearchCV to optimise:
 
-Parameter	Best Value
-n_estimators	100
-max_depth	10
-min_samples_split	5
-min_samples_leaf	1
+| Parameter          | Best Value |
+|-------------------|------------|
+| n_estimators       | 100        |
+| max_depth          | 10         |
+| min_samples_split  | 5          |
+| min_samples_leaf   | 1          |
+
 
 
 5. Threshold Adjustment
 Lowering threshold increases recall (detects more fraud):
 
-Threshold	Precision	Recall	F1
-0.5	0.7971	0.7432	0.7692
-0.3	0.6122	0.8108	0.6977
-0.2	0.4697	0.8378	0.6019
+| Threshold | Precision | Recall | F1 Score |
+|----------|-----------|--------|----------|
+| 0.5      | 0.7971    | 0.7432 | 0.7692   |
+| 0.3      | 0.6122    | 0.8108 | 0.6977   |
+| 0.2      | 0.4697    | 0.8378 | 0.6019   |
 
 
 Chosen threshold: 0.3 (best balance)
 
 📊 Final Test Performance (Threshold = 0.3)
-Metric	Score
-Accuracy	0.99899
-Precision	0.66667
-Recall	0.83784
-F1 Score	0.74251
-ROC AUC	0.9733
-PR AUC	0.7975
+
+| Metric     | Score   |
+|------------|---------|
+| Accuracy   | 0.99899 |
+| Precision  | 0.66667 |
+| Recall     | 0.83784 |
+| F1 Score   | 0.74251 |
+| ROC AUC    | 0.9733  |
+| PR AUC     | 0.7975  |
+
+
+| Model Version          | Precision | Recall | F1 Score |
+|------------------------|-----------|--------|----------|
+| Logistic Regression     | 0.0671    | 0.8784 | 0.1246   |
+| Baseline RF            | 0.9811    | 0.7027 | 0.8189   |
+| Tuned RF (0.5 thr)     | 0.7971    | 0.7432 | 0.7692   |
+| Tuned RF (0.3 thr)     | 0.6122    | 0.8108 | 0.6977   |
+| Final Test (0.3 thr)   | 0.6667    | 0.8378 | 0.7425   |
 
 
 The model successfully detects most fraudulent transactions while keeping false positives manageable.
