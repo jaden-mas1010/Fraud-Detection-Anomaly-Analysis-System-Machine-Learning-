@@ -80,7 +80,12 @@ Strong accuracy and precision
 
 Needed tuning to improve recall
 
-4. Hyperparameter Tuning
+4. Hyperparameter Tuning| Parameter | Best Value |
+| --- | --- |
+| n_estimators | 100 |
+| max_depth | 10 |
+| min_samples_split | 5 |
+| min_samples_leaf | 1 |
 Used RandomizedSearchCV to optimise:
 
 Parameter	Best Value
